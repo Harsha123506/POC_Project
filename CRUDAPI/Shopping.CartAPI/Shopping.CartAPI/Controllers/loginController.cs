@@ -32,12 +32,12 @@ namespace Shopping.CartAPI.Controllers
         { 
             if (ModelState.IsValid)
             {   
-                var matchedUser = await _dataContext.UserDetails.FirstOrDefaultAsync( x => x.Name == login.userName);
+                var matchedUser = await _dataContext.UserDetails.FirstOrDefaultAsync( x => x.userName == login.userName);
                 if (matchedUser != null)
                 {
                     var JwtSettings = _configuration.GetSection("JwtSettings");
                         var hmac = new HMACSHA512(matchedUser.PasswordSalt);
-                        var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(login.password));
+                        var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(login.Password));
                         for(int i = 0; i < computedHash.Length; i++)
                         {
                         if (computedHash[i] != matchedUser.PasswordHash[i]) return Unauthorized("Password is wrong");
@@ -62,13 +62,13 @@ namespace Shopping.CartAPI.Controllers
             {
                 return BadRequest("Invalid UserDetails");
             }
-            var matchedUser = await _dataContext.UserDetails.FirstOrDefaultAsync(x => x.Name == user.Name);
+            var matchedUser = await _dataContext.UserDetails.FirstOrDefaultAsync(x => x.userName == user.userName);
             if (matchedUser != null) {
                 return BadRequest("Duplicate entry");
             }
             var userDetails = new UserDetails
             {
-                Name = user.Name,
+                userName = user.userName,
                 Email = user.Email,
                 PasswordHash = !string.IsNullOrEmpty(user.Password) ? hmac.ComputeHash(Encoding.UTF8.GetBytes(user.Password)) : null,
                 PasswordSalt = hmac.Key,

@@ -30,7 +30,7 @@ namespace Shopping.CartAPI.Repositories
             var data = await _dataContext.FindAsync<UserDetails>(userDetails.Id);
             if (data != null)
             {
-                data.Name = userDetails.Name;
+                data.userName = userDetails.userName;
                 data.Email = userDetails.Email;
                 data.PhoneNumber = userDetails.PhoneNumber;
                 _dataContext.SaveChanges();
@@ -38,7 +38,7 @@ namespace Shopping.CartAPI.Repositories
             return new UserDetails
             {
                 Id = userDetails.Id,
-                Name = userDetails.Name,
+                userName = userDetails.userName,
                 Email = userDetails.Email,
                 PhoneNumber = userDetails.PhoneNumber
             };
@@ -65,7 +65,7 @@ namespace Shopping.CartAPI.Repositories
         {
             var newUser = new UserDetails
             {
-                Name = user.Name,
+                userName = user.userName,
                 Email = user.Email,
                 PhoneNumber = user.PhoneNumber
             };

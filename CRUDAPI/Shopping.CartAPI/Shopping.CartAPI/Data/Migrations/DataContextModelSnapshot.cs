@@ -51,9 +51,6 @@ namespace Shopping.CartAPI.Data.Migrations
                     b.Property<string>("Email")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Name")
-                        .HasColumnType("TEXT");
-
                     b.Property<byte[]>("PasswordHash")
                         .HasColumnType("BLOB");
 
@@ -65,6 +62,9 @@ namespace Shopping.CartAPI.Data.Migrations
 
                     b.Property<bool>("isAdmin")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("userName")
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 

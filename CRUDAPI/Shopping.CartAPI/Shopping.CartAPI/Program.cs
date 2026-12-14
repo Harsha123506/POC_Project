@@ -22,7 +22,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<DataContext>(opt =>
 {
-    opt.UseSqlite("Data Source=shopping.db");
+    opt.UseSqlite("Data Source=shoppingCart.db", b => b.MigrationsAssembly("Shopping.Models"));
 });
 builder.Services.AddCors(opt => opt.AddPolicy("CORSPolicy",policy =>
 {
